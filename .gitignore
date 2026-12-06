@@ -1,0 +1,10 @@
+# Never commit licence-signing keys or issued licences
+*.pem
+*.key
+*private*
+
+# Build output and dependencies
+node_modules/
+dist/
+release/
+__pycache__/
