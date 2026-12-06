@@ -1,0 +1,19 @@
+BRAKE DESIGN STUDIO END USER LICENCE AGREEMENT
+
+1. Licence. The licensor grants you a non-exclusive, non-transferable licence to install and use Brake Design Studio ("the Software") on the number of computers and for the period stated in your licence key. A licence key locked to a machine ID may only be used on that computer.
+
+2. Restrictions. You may not copy, distribute, sell, rent or sub-license the Software or licence keys. You may not reverse engineer, decompile or modify the Software, or circumvent its licence verification, except where the law expressly permits it.
+
+3. Student edition. Student licences are for non-commercial education and Formula Student use only. Reports produced with a Student licence carry a watermark.
+
+4. Results. The Software produces engineering estimates from the inputs you provide. You are responsible for checking results against tests, component data and the current competition rules before relying on them. The Software is not a substitute for physical testing or scrutineering.
+
+5. Warranty disclaimer. The Software is provided "as is", without warranty of any kind, express or implied, including fitness for a particular purpose.
+
+6. Limitation of liability. The licensor is not liable for any indirect, incidental or consequential damages, including vehicle damage or injury, arising from use of the Software, to the extent permitted by law.
+
+7. Termination. This licence ends automatically if you breach these terms or when your licence key expires. On termination you must stop using the Software.
+
+8. Third-party components. The Software includes Electron and Chromium, used under their open-source licences, and is based in part on the ASU Racing Team brake model, used under the BSD 3-clause licence.
+
+By installing the Software you accept these terms.

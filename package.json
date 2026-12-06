@@ -1,0 +1,85 @@
+{
+  "name": "brake-design-studio",
+  "version": "1.2.0",
+  "description": "Brake Design Studio",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Brake Design Studio",
+  "license": "ISC",
+  "devDependencies": {
+    "@electron/fuses": "^2.1.3",
+    "@electron/packager": "^20.3.0",
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "com.brakedesignstudio.app",
+    "productName": "Brake Design Studio",
+    "copyright": "Copyright © 2026 Brake Design Studio",
+    "directories": {
+      "app": "app",
+      "output": "release"
+    },
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "BrakeDesignStudio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Brake Design Studio",
+      "license": "EULA.txt",
+      "installerIcon": "app/icon.ico",
+      "uninstallerIcon": "app/icon.ico",
+      "installerHeaderIcon": "app/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "Brake Design Studio"
+    },
+    "fileAssociations": [
+      {
+        "ext": "bds",
+        "name": "BrakeDesignStudio.Project",
+        "description": "Brake Design Studio project",
+        "icon": "app/icon.ico",
+        "role": "Editor"
+      },
+      {
+        "ext": "bdslic",
+        "name": "BrakeDesignStudio.Licence",
+        "description": "Brake Design Studio licence",
+        "icon": "app/icon.ico",
+        "role": "Viewer"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "app/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    }
+  }
+}

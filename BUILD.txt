@@ -1,0 +1,6 @@
+Build
+  1. python build.py -> dist/index.html
+  2. copy dist/index.html next to electron/main.js
+  3. npx electron-builder --win --x64 --dir
+  4. node set-exe-meta.mjs "release/win-unpacked/Brake Design Studio.exe" app/icon.ico
+  5. makensis installer.nsi

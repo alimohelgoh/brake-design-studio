@@ -1,0 +1,17 @@
+import * as ResEdit from 'resedit';
+import * as PELibrary from 'pe-library';
+import fs from 'fs';
+const exePath = process.argv[2], icoPath = process.argv[3];
+const exe = PELibrary.NtExecutable.from(fs.readFileSync(exePath), { ignoreCert: true });
+const res = PELibrary.NtExecutableResource.from(exe);
+const ico = ResEdit.Data.IconFile.from(fs.readFileSync(icoPath));
+const groups = ResEdit.Resource.IconGroupEntry.fromEntries(res.entries);
+const gid = groups.length ? groups[0].id : 1, lang = groups.length ? groups[0].lang : 1033;
+ResEdit.Resource.IconGroupEntry.replaceIconsForResource(res.entries, gid, lang, ico.icons.map(i => i.data));
+const vi = ResEdit.Resource.VersionInfo.fromEntries(res.entries)[0];
+vi.setFileVersion(1, 2, 0, 0, 1033); vi.setProductVersion(1, 2, 0, 0, 1033);
+vi.setStringValues({ lang: 1033, codepage: 1200 }, { CompanyName: 'Brake Design Studio', FileDescription: 'Brake Design Studio', ProductName: 'Brake Design Studio', LegalCopyright: 'Copyright © 2026 Brake Design Studio', OriginalFilename: 'Brake Design Studio.exe', InternalName: 'BrakeDesignStudio', FileVersion: '1.2.0', ProductVersion: '1.2.0' });
+vi.outputToResourceEntries(res.entries);
+res.outputResource(exe);
+fs.writeFileSync(exePath, Buffer.from(exe.generate()));
+console.log('icon and version info set:', exePath);
