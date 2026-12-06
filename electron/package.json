@@ -1,0 +1,8 @@
+{
+  "name": "brake-design-studio",
+  "productName": "Brake Design Studio",
+  "version": "1.2.0",
+  "description": "Formula Student brake system design and analysis",
+  "main": "main.js",
+  "author": "Brake Design Studio"
+}
